@@ -4,6 +4,26 @@ from dataclasses import dataclass
 from bakery import assert_equal
 
 
+set_website_title("Nuclear Energy Calculator")
+
+set_site_information(
+    author="Ian Kelley",
+    description="An interactive nuclear energy calculator "
+                "that allows users to calculate reactor "
+                "efficiency, annual energy production, "
+                "homes powered, and compare reactor types.",
+    sources="Drafter documentation and course materials.",
+    planning=["Kelley - CS1 Final Project 0_ Pick a Problem (1).docx", "Kelley - CS1 Final Project 1_ Design (2).docx",
+              "Kelley - CS1 Final Project 3_ Feedback.docx", "LLM Conversation.docx"],
+    links=["https://github.com/iakell-tech/nuclear-calculator"]
+)
+
+
+hide_debug_information()
+set_website_framed(False)
+
+
+
 # Global constants
 hours_per_year = 9000
 default_household_consumption = 10500
@@ -149,19 +169,20 @@ def calculate_power(state: State, electrical_power: float, thermal_power: float,
 
     content = [
         Header("Calculation Results"),
-        "Electrical Power: " + str(state.electrical_power)
-        + " MWe",
-        "Thermal Power: " + str(state.thermal_power)
-        + " MWth",
-        "Plant Efficiency: " + str(round(state.efficiency, 2))
-        + "%",
-        "Capacity Factor: " + str(state.capacity_factor)
-        + "%",
-        "Annual Energy Production: "
-        + str(round(state.annual_energy, 2)) + " MWh",
+        bold("Electrical Power: "
+             + str(state.electrical_power) + " MWe"),
+        bold("Thermal Power: "
+             + str(state.thermal_power) + " MWth"),
+        bold("Plant Efficiency: "
+             + str(round(state.efficiency, 2)) + "%"),
+        bold("Capacity Factor: "
+             + str(state.capacity_factor) + "%"),
+        bold("Annual Energy Production: "
+             + str(round(state.annual_energy, 2)) + " MWh"),
         Button("Calculate Homes Powered", "homes_powered"),
         Button("View Annual Energy", "annual_energy")
     ]
+    
     content.extend(navigation())
     return Page(state, content)
 
@@ -272,12 +293,13 @@ def calculate_homes_page(state: State,
 
     content = [
         Header("Homes Powered Results"),
-        message,
-        "Annual Energy Production: "
-        + str(round(state.annual_energy, 2)) + " MWh",
-        "Annual Household Consumption: "
-        + str(state.household_consumption) + " kWh"
+        bold(message),
+        bold("Annual Energy Production: "
+             + str(round(state.annual_energy, 2)) + " MWh"),
+        bold("Annual Household Consumption: "
+             + str(state.household_consumption) + " kWh")
     ]
+    
     content.extend(navigation())
     return Page(state, content)
 
@@ -365,9 +387,10 @@ def add_reactor(state: State,
 @route
 def scenario_simulator(state: State) -> Page:
     """Display the what-if scenario simulator"""
+    
     content = [
         Header("What-If Scenario Simulator"),
-        "Experiment with different reactor specifications",
+        "Experiment with different reactor specifications.",
         "Electrical Power (MWe):",
         TextBox("scenario_electrical_power",
                 state.electrical_power, "number"),
@@ -379,6 +402,8 @@ def scenario_simulator(state: State) -> Page:
                 state.capacity_factor, "number"),
         Button("Run Scenario", "simulate_scenario")
     ]
+
+    
     content.extend(navigation())
     return Page(state, content)
 
@@ -413,18 +438,19 @@ def simulate_scenario(state: State,
         state.capacity_factor
     )
 
+
     content = [
         Header("Scenario Results"),
-        "Electrical Power: "
-        + str(state.electrical_power) + " MWe",
-        "Thermal Power: "
-        + str(round(state.thermal_power, 2)) + " MWth",
-        "Efficiency: "
-        + str(state.efficiency) + "%",
-        "Capacity Factor: "
-        + str(state.capacity_factor) + "%",
-        "Annual Energy Production: "
-        + str(round(state.annual_energy, 2)) + " MWh"
+        bold("Electrical Power: "
+             + str(state.electrical_power) + " MWe"),
+        bold("Thermal Power: "
+             + str(round(state.thermal_power, 2)) + " MWth"),
+        bold("Efficiency: "
+             + str(state.efficiency) + "%"),
+        bold("Capacity Factor: "
+             + str(state.capacity_factor) + "%"),
+        bold("Annual Energy Production: "
+             + str(round(state.annual_energy, 2)) + " MWh")
     ]
     content.extend(navigation())
     return Page(state, content)
